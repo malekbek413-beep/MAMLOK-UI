@@ -1,35 +1,45 @@
 # MAMLOK UI
 
-**MAMLOK 1.0 BETA** — a premium Android launcher with a royal, dark visual identity.
+MAMLOK UI is an Android launcher project. The first public test target is **MAMLOK 1.0 BETA**.
 
-## Product direction
-MAMLOK UI is an Android launcher app, not a replacement Android operating system or ROM. Android and Google services remain available underneath the launcher.
+## Current scope
 
-## First milestone
-- Native Android launcher foundation.
-- Home screen and app drawer.
-- Favorites and configurable home-screen shortcuts.
-- Clock and date.
-- Wallpaper selection and wallpaper-aware accent colors.
-- MAMLOK logo and premium black, white, silver, and gold styling.
-- Compatibility target: Android 7.0+ where device capabilities permit; real-device testing is required.
+- Android launcher entry point (HOME intent).
+- Dark royal home screen with MAMLOK branding.
+- Live clock and date.
+- Searchable installed-app drawer.
+- System wallpaper picker shortcut.
+- Android 7.0+ baseline (API 24); device compatibility must be tested.
 
-## Brand ecosystem
-- **MAMLOK** — brand.
-- **MAMLOK UI** — launcher experience.
-- **MAMLOKIAN STORE** — planned app/store experience.
-- **MAMLOKIAN AI** — planned assistant experience.
-- **MAMLOKIAN MALEK** and **MAMLOKIAN MALAK** — planned assistant characters.
+## Build
 
-## Safety and privacy principles
-- Keep permissions transparent and request only what a feature needs.
-- Build child-appropriate safeguards and parental controls as a later milestone.
-- Do not penalize users with paid unlocks for safety violations.
+The repository uses GitHub Actions to build a debug APK on pushes to `main`.
 
-## Build status
-This repository is at the project-bootstrap stage. No installable APK has been released yet. The next milestone is adding the native Android Gradle project and a CI build workflow.
+1. Open the **Actions** tab.
+2. Open the latest **Android build** run.
+3. Wait for the run to finish successfully.
+4. In **Artifacts**, download `mamlok-ui-debug-apk`.
+5. Extract the ZIP to get `app-debug.apk`.
 
-## Build prerequisites
-- JDK 17
-- Android SDK / Android Gradle Plugin compatible toolchain
-- Gradle wrapper (to be added with the Android project)
+## Install using a USB flash drive
+
+1. Download the APK artifact ZIP from GitHub Actions and extract `app-debug.apk`.
+2. Copy `app-debug.apk` to a USB flash drive.
+3. Connect the flash drive to the Android phone (use a USB-OTG adapter if the phone needs one).
+4. Open the phone's Files/File Manager app, open the USB drive, and tap `app-debug.apk`.
+5. If Android asks, allow your file manager to install unknown apps for this installation, then return and tap Install.
+6. After installation, press the phone's Home button and choose **MAMLOK UI**. Select **Always** only if you want it to be your default launcher.
+
+Only install APKs you trust. This is a debug beta build, not a Play Store release. Android may show a security warning because it is installed outside Google Play.
+
+## Project status
+
+This is an early beta scaffold. The home screen and app drawer are implemented, while the MAMLOKIAN AI, MAMLOKIAN STORE, bundled wallpaper gallery, character voices, parental controls, and update system are planned and are not yet available in this build.
+
+## Technical baseline
+
+- Application ID: `com.mamlok.ui`
+- Minimum SDK: 24 (Android 7.0)
+- Compile / target SDK: 35
+- Java: 17
+- Build output: `app/build/outputs/apk/debug/app-debug.apk`
